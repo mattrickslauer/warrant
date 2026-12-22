@@ -1,10 +1,12 @@
-# Mechanic-shop pitch film, version 2: storyboard for review
+# Mechanic-shop pitch film, version 2: storyboard
 
-**Status: nothing generated, nothing spent.** This is the plan to approve or change.
+**Status: made on 22 Dec 2026.** The films are `web/public/demo/warrant-shops-{en,es}.mp4`.
+This page is the plan they were made from; `README.md` says how they were built and where
+the plan changed (the voice is generated, shot 3 became two clips, the film runs 64 seconds).
 
-One 60-second film of generated live-action scenes. No words on screen until the end card,
-so the same picture serves English and Spanish; only the voice changes. Anthony records both
-voices. Music and quiet shop sounds sit underneath.
+One film of generated live-action scenes. No words on screen until the end card, so the same
+picture serves English and Spanish; only the voice changes. Music and quiet shop sounds sit
+underneath.
 
 ## The story in one line
 
@@ -92,7 +94,7 @@ before the first paid call.
 | Four reference stills | under $1 | under $1 |
 | Music | to be quoted with the tool chosen | |
 
-Nothing is generated until a budget is approved.
+What it actually cost is in `README.md`: about $12, in one pass on Veo 3.1 Fast.
 
 ## What can go wrong
 

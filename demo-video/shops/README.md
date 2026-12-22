@@ -1,42 +1,70 @@
-# The mechanic-shop pitch film
+# Mechanic-shop pitch film
 
-A 92-second film in English and Spanish, shown on `/demo` and `/demo/es`. It is drawn in a
-web page (`film.html`) and recorded one frame at a time, so it can be rebuilt whenever the
-words change.
+A 64-second film for shop owners, in English and Spanish, shown on `warrant.tools/demo`.
+Generated live-action scenes, no words on screen until the end card, a narrator, music and
+quiet shop sounds. The story: a wheel rolls past Rosa's garage, then one red pickup goes
+through her shop the Warrant way and comes back six months later.
 
-```
-node render.mjs en        # writes web/public/demo/warrant-shops-en.mp4 and its poster .jpg
-node render.mjs es
-node render.mjs en --shot 4.5,21,59     # stills of those seconds, to check a change quickly
-node render.mjs es --voice voz.wav      # the same film with a recorded voice under it
-```
+Finished films: `web/public/demo/warrant-shops-en.mp4` and `-es.mp4`, with `.jpg` posters.
+The plan they came from is `STORYBOARD.md`.
 
-It needs Google Chrome, ffmpeg and `playwright-core`. If `playwright-core` is not installed in
-this repo, point at any copy: `PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core`.
+## How it is built
 
-**The words** live in `web/src/app/demo/copy.json`, shared with the page. Change them there
-and render again. The printed one-pager is built from the same words in a separate folder
-(`~/Me/01-ventures/warrant-shops`), so a change to the pitch has to be made there too.
+Everything is made with Google models on the Warrant cloud project, then cut with ffmpeg.
 
-**The scenes** and their start and end seconds are the `SCENES` list in `film.html`.
+| Step | Command | Model | Cost when made (22 Dec 2026) |
+|---|---|---|---|
+| Cast and place stills (6) | `python3 gen_film.py refs` | gemini-3-pro-image | $0.13 each |
+| First frame of each shot (11) | `python3 gen_film.py frames` | gemini-3-pro-image | $0.13 each |
+| Clips (11, 68 s) | `python3 gen_film.py clips` | veo-3.1-fast, 1080p with sound | $0.12 per second |
+| Voice (11 lines per language) | `python3 gen_voice.py` | gemini-3.8-flash-tts, voice Sulafat | under a cent per line |
+| Music (one 65 s instrumental) | see below | lyria-3-pro-preview | $0.08 per track |
+| End card frames | `node endcard.mjs en` and `es` | none: drawn from `endcard.html` | free |
+| The cut | `python3 cut.py en` and `es` | none: ffmpeg | free |
 
-## Voice
+The whole film cost about $12 to make: about $3 of stills, $8.16 of video, and under $1 of
+voice and music including the tests.
 
-The film has no sound and is written to be understood without it. To add a voice, record one
-take per language against the timings below and pass it with `--voice`. Each line is what is
-on screen at that moment.
+Generated pieces land in `generated/`, which is not in git. A piece that exists is never
+made again unless you pass `--force`, so a rerun costs nothing.
 
-| Seconds | English | Español |
-|---|---|---|
-| 0–5 | Every job done by the book. Every car booked to come back. | Cada trabajo hecho como corresponde. Cada auto de vuelta en tu taller. |
-| 6–16 | Were those nuts really torqued? The wrench sends the number itself. The checklist was ticked but the step was skipped? A tick isn't accepted. A photo or a reading is. They came once and never came back? The next service is in their calendar before they leave. | ¿De verdad apretaron al torque? La llave envía el número sola. ¿La lista estaba marcada pero el paso no se hizo? Una marca no basta: se pide una foto o una medición. ¿Vinieron una vez y no volvieron? La próxima mantención queda en su calendario antes de que se vayan. |
-| 16–23 | The car arrives. Plug in the reader, and the fault codes are saved to the job before anyone touches the car. | Llega el auto. Se conecta el escáner y los códigos de falla quedan guardados antes de que alguien toque el auto. |
-| 24–31 | One step at a time. The phone shows the next step of your procedure and the proof it needs. Nothing to type. | Un paso a la vez. El teléfono muestra el siguiente paso de tu procedimiento y la prueba que pide. No hay que escribir nada. |
-| 31–38 | The tool measures. A paired torque wrench sends its reading straight in. Measured, not written down. | La herramienta mide. Una llave de torque conectada envía su lectura directo. Medido, no anotado. |
-| 39–46 | The job seals. It can't close until every step passes, and problems are flagged while the car is still on the lift. | El trabajo se sella. No se cierra hasta que todos los pasos estén aprobados, y los problemas se avisan con el auto aún en el elevador. |
-| 47–54 | Next visit booked. The customer gets the record and the next service date in their calendar. | Visita agendada. Tu cliente recibe el registro y la fecha de la próxima mantención en su calendario. |
-| 54–61 | Six months later the car is back, and its whole history is waiting. | Seis meses después el auto vuelve, y todo su historial lo está esperando. |
-| 61–70 | From the office you see who did what, how long it took, and which steps keep going wrong. Your customer keeps a service history signed by your shop. | Desde la oficina ves quién hizo qué, cuánto demoró y qué pasos fallan seguido. Tu cliente se lleva un historial firmado por tu taller. |
-| 70–78 | On newer cars the scan is part of the proof: codes before, the right procedure, no codes after. | En autos nuevos el escaneo es parte de la prueba: códigos antes, el procedimiento correcto, sin códigos después. |
-| 78–86 | Start with one service. Pick a job you do every day, hand us your checklist, and your mechanics run it on their phones. | Parte con un solo servicio. Elige un trabajo de todos los días, pásanos tu lista, y tus mecánicos lo usan en sus teléfonos. |
-| 86–92 | See it run on a real job. Fifteen minutes, on a call or in your shop. | Míralo funcionar en un trabajo real. Quince minutos, por llamada o en tu taller. |
+## Why the cast stays the same
+
+Every first frame is drawn from the same six reference stills (Rosa, Nico, the customer,
+the dog, the pickup in the bay, the shop front), and every clip starts on its first frame.
+To change a shot, change its entry in `SHOTS` in `gen_film.py`, then run `frames` and
+`clips` with `--only <shot> --force`.
+
+## Changing the voice
+
+The lines and the second each one starts are in `gen_voice.py` (`LINES`) and `cut.py`
+(`VOICE_AT`). `gen_voice.py` transcribes every line back after making it and prints what it
+heard: read that list, because the first pass spoke its own stage directions on three lines.
+
+To use a recorded voice instead, save one WAV per line as `en-01.wav` to `en-11.wav` (and
+`es-…`) in a folder and run `python3 cut.py en --voice-dir <folder>`. The cut refuses a
+line that runs into the next one.
+
+## Music
+
+Lyria 3 is called through the Interactions endpoint, and only the `v1beta1` path returns the
+audio (`v1` answers "completed" with nothing attached):
+
+    POST https://aiplatform.googleapis.com/v1beta1/projects/<project>/locations/global/interactions
+    {"model": "lyria-3-pro-preview",
+     "input": [{"type": "user_input", "content": [{"type": "text", "text": "<prompt>"}]}]}
+
+The MP3 comes back base64-encoded in `outputs[]` where `type` is `audio`. Ask for the length
+and "instrumental only, no vocals" in the prompt; there is no setting for either. Save it as
+`generated/audio/music-pro-a.mp3`, or pass another file with `--music`. The cut plays it a
+touch faster or slower so it ends with the picture, and lowers it under the voice.
+
+## What the edit does
+
+`cut.py` holds the edit as a table (`CUT`): which seconds of each clip are used and how
+long they fill, so a clip can be played slightly fast or slow to fit its line. It checks the
+voice lines fit, measures the voice, sets it to about -17 LUFS, and writes a 1080p, 24 fps
+MP4 small enough for the page (about 26 MB).
+
+`endcard.mjs` needs playwright-core and Chrome:
+`PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core node endcard.mjs en`.
