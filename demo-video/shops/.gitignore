@@ -1,5 +1,8 @@
 # The folder above ignores everything but scripts and notes, because it holds footage.
-# This film is drawn in code, so its source is the durable thing: keep it.
-!film.html
-!render.mjs
-!qr-demo.svg
+# The end card is drawn in code, so its source is kept. Generated stills, clips and sound
+# stay out of git; the finished films live in web/public/demo.
+!endcard.html
+!endcard.mjs
+!overlay.html
+!overlay.mjs
+generated/

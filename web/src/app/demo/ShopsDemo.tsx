@@ -13,10 +13,8 @@ type Copy = (typeof copy)["en"];
 
 const EMAIL = "anthony@mattricks.net";
 
-// The pitch film is being remade. Set this to true once warrant-shops-{en,es}.mp4 and their
-// poster .jpg files are back in web/public/demo, and the film section, its button and its
-// downloads return.
-const FILM_READY = false;
+// Set to false to take the film section, its button and its downloads off the page.
+const FILM_READY = true;
 
 const Ck = () => (
   <svg className="sd-ck" viewBox="0 0 12 12" aria-hidden="true">
