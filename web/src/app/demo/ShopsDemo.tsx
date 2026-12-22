@@ -13,6 +13,11 @@ type Copy = (typeof copy)["en"];
 
 const EMAIL = "anthony@mattricks.net";
 
+// The pitch film is being remade. Set this to true once warrant-shops-{en,es}.mp4 and their
+// poster .jpg files are back in web/public/demo, and the film section, its button and its
+// downloads return.
+const FILM_READY = false;
+
 const Ck = () => (
   <svg className="sd-ck" viewBox="0 0 12 12" aria-hidden="true">
     <path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -105,8 +110,10 @@ export function ShopsDemo({ lang }: { lang: Lang }) {
   const files = [
     { href: "/demo/warrant-mechanic-shops-en.pdf", label: c.pg_dl_pdf_en, kind: "PDF" },
     { href: "/demo/warrant-talleres-mecanicos-es.pdf", label: c.pg_dl_pdf_es, kind: "PDF" },
-    { href: "/demo/warrant-shops-en.mp4", label: c.pg_dl_film_en, kind: "MP4" },
-    { href: "/demo/warrant-shops-es.mp4", label: c.pg_dl_film_es, kind: "MP4" },
+    ...(FILM_READY ? [
+      { href: "/demo/warrant-shops-en.mp4", label: c.pg_dl_film_en, kind: "MP4" },
+      { href: "/demo/warrant-shops-es.mp4", label: c.pg_dl_film_es, kind: "MP4" },
+    ] : []),
   ];
 
   return (
@@ -122,8 +129,8 @@ export function ShopsDemo({ lang }: { lang: Lang }) {
             <div>
               <p>{c.sub}</p>
               <div className="sd-acts">
-                <a className="sd-btn" href="#film">{c.pg_watch}</a>
-                <a className="sd-btn sd-btn--line" href={pdf} download>{c.pg_get}</a>
+                {FILM_READY ? <a className="sd-btn" href="#film">{c.pg_watch}</a> : null}
+                <a className={FILM_READY ? "sd-btn sd-btn--line" : "sd-btn"} href={pdf} download>{c.pg_get}</a>
               </div>
             </div>
             <dl className="sd-worries">
@@ -136,14 +143,16 @@ export function ShopsDemo({ lang }: { lang: Lang }) {
       </header>
 
       <main>
-        <section className="sd-sec sd-wrap" id="film">
-          <h2>{c.pg_film_h}</h2>
-          <p className="sd-note">{c.pg_film_p}</p>
-          <video className="sd-film" controls playsInline preload="none" poster={`/demo/warrant-shops-${lang}.jpg`}>
-            <source src={`/demo/warrant-shops-${lang}.mp4`} type="video/mp4" />
-          </video>
-          <p className="sd-under"><a href={`${there}#film`} lang={other}>{c.pg_other_film}</a></p>
-        </section>
+        {FILM_READY ? (
+          <section className="sd-sec sd-wrap" id="film">
+            <h2>{c.pg_film_h}</h2>
+            <p className="sd-note">{c.pg_film_p}</p>
+            <video className="sd-film" controls playsInline preload="none" poster={`/demo/warrant-shops-${lang}.jpg`}>
+              <source src={`/demo/warrant-shops-${lang}.mp4`} type="video/mp4" />
+            </video>
+            <p className="sd-under"><a href={`${there}#film`} lang={other}>{c.pg_other_film}</a></p>
+          </section>
+        ) : null}
 
         <section className="sd-sec sd-wrap" id="loop">
           <h2>{c.pg_loop_h}</h2>
@@ -228,7 +237,7 @@ export function ShopsDemo({ lang }: { lang: Lang }) {
 
         <section className="sd-sec sd-wrap" id="downloads">
           <h2>{c.pg_dl_h}</h2>
-          <p className="sd-note">{c.pg_dl_p}</p>
+          <p className="sd-note">{FILM_READY ? c.pg_dl_p : c.pg_dl_p_nofilm}</p>
           <ul className="sd-files">
             {files.map((f) => (
               <li key={f.href}><a href={f.href} download><span>{f.label}</span><i>{f.kind}</i></a></li>

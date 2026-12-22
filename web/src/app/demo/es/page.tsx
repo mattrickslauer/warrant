@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: copy.es.sub,
     url: "/demo/es",
     locale: "es_CL",
-    images: [{ url: "/demo/warrant-shops-es.jpg", width: 1920, height: 1080, alt: copy.es.back }],
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
 };
 

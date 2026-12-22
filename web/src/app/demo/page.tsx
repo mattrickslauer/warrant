@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: `${copy.en.h1a} ${copy.en.h1b}`,
     description: copy.en.sub,
     url: "/demo",
-    images: [{ url: "/demo/warrant-shops-en.jpg", width: 1920, height: 1080, alt: copy.en.back }],
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
 };
 

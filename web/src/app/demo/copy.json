@@ -115,7 +115,8 @@
   "pg_dl_film_es": "Film, Spanish",
   "pg_cta_btn": "Ask for a demo",
   "pg_mail_subject": "Warrant demo for my shop",
-  "pg_home": "The Warrant app"
+  "pg_home": "The Warrant app",
+  "pg_dl_p_nofilm": "One printable page, in both languages."
  },
  "es": {
   "tag": "para talleres mecánicos",
@@ -233,6 +234,7 @@
   "pg_dl_film_es": "Video, español",
   "pg_cta_btn": "Pedir una demostración",
   "pg_mail_subject": "Demostración de Warrant para mi taller",
-  "pg_home": "La app de Warrant"
+  "pg_home": "La app de Warrant",
+  "pg_dl_p_nofilm": "Una página para imprimir, en los dos idiomas."
  }
 }
