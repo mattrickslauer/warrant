@@ -1,6 +1,8 @@
 # Mechanic-shop pitch film, version 2: storyboard
 
-**Status: made on 22 Dec 2026.** The films are `web/public/demo/warrant-shops-{en,es}.mp4`.
+**Status: made on 22 Dec 2026, then changed the same day after first viewers' notes** (cleaner garage, instruction-first screens, no connected wrench, the shop grows at the end; see README). The tables below are the original plan; the lines actually spoken are in `gen_voice.py`.
+
+**Original status line:** The films are `web/public/demo/warrant-shops-{en,es}.mp4`.
 This page is the plan they were made from; `README.md` says how they were built and where
 the plan changed (the voice is generated, the film runs 64 seconds, ten shots were redone
 after review, and animated app screens now sit over the picture).

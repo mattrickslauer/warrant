@@ -23,12 +23,9 @@ Everything is made with Google models on the Warrant cloud project, then cut wit
 | App screens over the picture | made by `cut.py` through `overlay.mjs` | none: drawn from `overlay.html` | free |
 | The cut | `python3 cut.py en` and `es` | none: ffmpeg | free |
 
-The film cost about $23 over two passes: about $12 for the first cut, then about $11 to redo
-ten shots after review (a real-looking torque wrench, the phone used like a phone, keys that
-stay with the customer) and add the app screens.
-
-Generated pieces land in `generated/`, which is not in git. A piece that exists is never
-made again unless you pass `--force`, so a rerun costs nothing.
+The film cost about $29 over three passes: about $12 for the first cut, about $11 to redo ten
+shots after review and add the app screens, and about $6 for the third pass described under
+"What the first viewers asked for" below.
 
 ## Why the cast stays the same
 
@@ -40,7 +37,8 @@ To change a shot, change its entry in `SHOTS` in `gen_film.py`, then run `frames
 ## The app screens
 
 `overlay.html` draws five phone screens in the page's look, in English and Spanish: the car's
-codes and job list loading, the photo of the new part and its check, the torque reading, the
+codes and job list loading, the photo of the new part and its check, the fitting steps, the
+torque to tighten to and the order to tighten in, the
 job that will not seal until the last step is in, and the customer's record and calendar
 entry. `SCREENS` in `cut.py` says when each slides in, which side it sits on, and the moment
 in the picture it answers to (the shutter, the wrench click). Change a time there and the
@@ -72,6 +70,28 @@ earlier take of shot 4, saved as `generated/clip-4b.mp4`.
 The pickup carries a maker's emblem in several shots. That was left in for an internal
 demo; `python3 gen_film.py unbadge --only frame-3a,...` edits it off the first frames if
 the film is ever shown more widely.
+
+## What the first viewers asked for
+
+Four notes came back from the first people to see the film, and the third pass answers them:
+
+- **The garage looked run down.** The wide interior shots (2, 3a, 6, 6b) were redone from
+  first frames edited so the same garage is clean and well kept (`TIDY` in `gen_film.py`,
+  run with `python3 gen_film.py edits --only frame-2,...`). The three close shots kept from
+  before (4, 4b, 5) are lifted in the edit instead (`GRADE` in `cut.py`).
+- **Show that the mechanic follows instructions.** Every working screen now opens on the
+  instruction for its step, a new screen lists the fitting steps, and line 4 of the
+  narration says the phone gives the instructions.
+- **No connected torque wrench.** Few shops have one. The screen now shows the torque and
+  the tightening order, and the proof is a photo of the wrench set to it. The page and the
+  one-pager say the same.
+- **The shop has to grow.** Shot 9 starts on the old garage and is steered to end on a
+  still of the renovated two-bay shop (`AFTER`, and `LAST_FRAME` in `gen_film.py`); shot 10
+  is the customer arriving there. The first take of shot 9 drifted to a different street
+  half-way, so its prompt now pins the street, houses and tree.
+
+An edit that tells the image model "no text" will wipe ticks off a form: the tidy edit for
+shot 2 says to keep the clipboard as it is.
 
 ## Changing the voice
 

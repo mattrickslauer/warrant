@@ -36,7 +36,13 @@
   .ck { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--pass); position: relative; }
   .ck::after { content: ""; position: absolute; left: 11px; top: 6px; width: 9px; height: 16px; border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(42deg); }
   .ck.wait { background: var(--amber); } .ck.wait::after { left: 15px; top: 7px; width: 0; height: 12px; border-width: 0 4px 0 0; transform: none; box-shadow: 0 17px 0 -0px #fff; height: 11px; }
-  .finder { position: relative; height: 330px; border-radius: 20px; overflow: hidden; background: #10222b; margin-bottom: 16px; }
+  .how { margin: -6px 0 16px; font: 500 27px/1.18 "Barlow", sans-serif; color: #24475a; }
+  .n { flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 27px "Barlow Condensed", sans-serif;
+       display: flex; align-items: center; justify-content: center; }
+  .row.do { background: #fff; border: 3px solid var(--steel); padding: 14px 16px; }
+  .row.do span { font-size: 27px; font-weight: 600; }
+  .wheel { display: block; width: 270px; height: 270px; margin: 2px auto 12px; }
+  .finder { position: relative; height: 262px; border-radius: 20px; overflow: hidden; background: #10222b; margin-bottom: 16px; }
   .finder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .finder .corner { position: absolute; width: 44px; height: 44px; border: 5px solid var(--lane); }
   .c1 { left: 18px; top: 18px; border-right: 0 !important; border-bottom: 0 !important; } .c2 { right: 18px; top: 18px; border-left: 0 !important; border-bottom: 0 !important; }
@@ -47,8 +53,8 @@
   .big::after { content: ""; position: absolute; left: 46px; top: 22px; width: 34px; height: 64px; border: solid #fff; border-width: 0 14px 14px 0; transform: rotate(42deg); }
   .shutter { width: 86px; height: 86px; border-radius: 50%; border: 7px solid var(--ink); margin: 6px auto 0; position: relative; }
   .shutter::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--ink); }
-  .num { font: 800 190px/0.95 "Barlow Condensed", sans-serif; letter-spacing: -2px; margin-top: 8px; }
-  .num small { font-size: 70px; letter-spacing: 0; margin-left: 10px; }
+  .num { font: 800 120px/0.9 "Barlow Condensed", sans-serif; letter-spacing: -1px; margin: -8px 0 10px; }
+  .num small { font-size: 52px; letter-spacing: 0; margin-left: 8px; }
   .ok { display: flex; align-items: center; gap: 12px; font: 700 28px "Barlow", sans-serif; color: var(--pass); margin-top: 14px; }
   .note { font-size: 24px; color: #5b7482; margin-top: 10px; }
   .btn { margin-top: 18px; height: 84px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -83,21 +89,30 @@
 
   <div class="body" data-seg="proof">
     <div class="eyebrow" data-t="s2"></div><h2 data-t="s2t"></h2>
+    <div class="how" data-t="how2"></div>
     <div class="finder"><img id="part" alt=""><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
       <div class="flash" id="flash"></div><div class="big" id="bigck"></div></div>
     <div class="shutter" id="shutter"></div>
-    <div id="proofrows" style="position:absolute; left:26px; right:26px; top:612px;">
+    <div id="proofrows" style="position:absolute; left:26px; right:26px; bottom:22px;">
       <div class="row" data-ev="snap" data-at="0.5"><div class="ck"></div><span data-t="m1"></span></div>
       <div class="row" data-ev="snap" data-at="0.85"><div class="ck"></div><span data-t="m2"></span></div>
     </div>
   </div>
 
+  <div class="body" data-seg="fit">
+    <div class="eyebrow" data-t="s3"></div><h2 data-t="s3t"></h2>
+    <div class="row do" data-at="0.2"><div class="n">1</div><span data-t="f1"></span></div>
+    <div class="row do" data-at="0.5"><div class="n">2</div><span data-t="f2"></span></div>
+    <div class="row do" data-at="0.8"><div class="n">3</div><span data-t="f3"></span></div>
+    <div class="note" data-at="1.2" data-t="f4"></div>
+  </div>
+
   <div class="body" data-seg="torque">
     <div class="eyebrow" data-t="s4"></div><h2 data-t="s4t"></h2>
-    <div class="note" data-t="spec"></div>
-    <div class="num cond"><span id="nm">0</span><small>Nm</small></div>
-    <div class="ok" data-ev="click" data-at="0.1"><div class="ck"></div><span data-t="within"></span></div>
-    <div class="note" data-ev="click" data-at="0.5" data-t="fromwrench"></div>
+    <div class="num cond">110<small>Nm</small></div>
+    <div class="how" data-t="how4"></div>
+    <svg class="wheel" viewBox="-135 -135 270 270" id="wheel"></svg>
+    <div class="row" data-at="0.7" style="position:absolute; left:26px; right:26px; bottom:22px; margin:0;"><div class="ck"></div><span data-t="wset"></span></div>
   </div>
 
   <div class="body" data-seg="close">
@@ -122,15 +137,17 @@
   const WORDS = {
     en: { veh: "Pickup 2014 · 148,200 km", reading: "Reading the car…", read: "2 fault codes read", c1: "Misfire, cylinder 1", c2: "Wheel speed sensor",
           today: "Work for this car", j1: "Front brake pads", j1s: "5 steps", j2: "Ignition coil, cyl. 1", j2s: "4 steps", j3: "Wheel speed sensor", j3s: "3 steps",
-          s2: "Step 2 of 5", s2t: "Show the new part", m1: "Part matches the order", m2: "Photo saved to the job",
-          s4: "Step 4 of 5", s4t: "Torque the wheel nuts", spec: "Spec 105 to 115 Nm", within: "Within spec", fromwrench: "Read from wrench A19. Nobody typed it.",
+          s2: "Step 2 of 5", s2t: "Show the new part", how2: "Lay the new pads by their box and take the photo.", m1: "Part matches the order", m2: "Photo saved to the job",
+          s3: "Step 3 of 5", s3t: "Fit the new pads", f1: "Push the piston back", f2: "Seat both pads, wear indicator on the inner one", f3: "Refit the caliper and tighten both bolts", f4: "Then: a photo of the pads in place",
+          s4: "Step 4 of 5", s4t: "Tighten the wheel nuts", how4: "Set the wrench to 110. Star pattern. Pull until it clicks.", wset: "Wrench set to 110 Nm, photo saved",
           jobt: "Front brake pads", k1: "Old pads photographed", k2: "New part matches", k3: "Fitted and torqued", k4: "Codes re-read: none", k5: "Brake test on video",
           seal: "Seal job", sealed: "Sealed 15:10", yourcar: "Your pickup", rec: "Front brake pads: done", recp: "Every step and its proof, on your phone.",
           mon: "Jun", next: "Oil and filter", nextp: "22 June, 9:00 at your shop", add: "Add to calendar", added: "In your calendar" },
     es: { veh: "Camioneta 2014 · 148.200 km", reading: "Leyendo el auto…", read: "2 códigos de falla leídos", c1: "Falla de encendido, cilindro 1", c2: "Sensor de velocidad de rueda",
           today: "Trabajos para este auto", j1: "Pastillas delanteras", j1s: "5 pasos", j2: "Bobina, cilindro 1", j2s: "4 pasos", j3: "Sensor de velocidad", j3s: "3 pasos",
-          s2: "Paso 2 de 5", s2t: "Muestra el repuesto nuevo", m1: "El repuesto coincide con el pedido", m2: "Foto guardada en el trabajo",
-          s4: "Paso 4 de 5", s4t: "Aprieta las tuercas de rueda", spec: "Rango 105 a 115 Nm", within: "Dentro del rango", fromwrench: "Leído de la llave A19. Nadie lo escribió.",
+          s2: "Paso 2 de 5", s2t: "Muestra el repuesto nuevo", how2: "Pon las pastillas nuevas junto a su caja y saca la foto.", m1: "El repuesto coincide con el pedido", m2: "Foto guardada en el trabajo",
+          s3: "Paso 3 de 5", s3t: "Instala las pastillas nuevas", f1: "Retrae el pistón", f2: "Asienta las dos pastillas, el avisador en la interior", f3: "Monta el cáliper y aprieta los dos pernos", f4: "Después: una foto de las pastillas puestas",
+          s4: "Paso 4 de 5", s4t: "Aprieta las tuercas de rueda", how4: "Ajusta la llave a 110. En estrella. Tira hasta el clic.", wset: "Llave ajustada a 110 Nm, foto guardada",
           jobt: "Pastillas delanteras", k1: "Pastillas viejas fotografiadas", k2: "El repuesto coincide", k3: "Instalado y apretado", k4: "Códigos releídos: ninguno", k5: "Prueba de frenos en video",
           seal: "Sellar trabajo", sealed: "Sellado 15:10", yourcar: "Tu camioneta", rec: "Pastillas delanteras: listo", recp: "Cada paso y su prueba, en tu teléfono.",
           mon: "Jun", next: "Aceite y filtro", nextp: "22 de junio, 9:00 en tu taller", add: "Agregar al calendario", added: "En tu calendario" },
@@ -141,8 +158,18 @@
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = W[el.dataset.t]; });
   const $ = id => document.getElementById(id);
   $("part").src = "generated/overlay-part.jpg";
+  // Six wheel nuts, numbered in the order to tighten them (each one opposite the last).
+  const ORDER = [0, 3, 1, 4, 5, 2];
+  const NS = "http://www.w3.org/2000/svg";
+  const draw = (tag, attrs, text) => { const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]); if (text) el.textContent = text; $("wheel").appendChild(el); return el; };
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  draw("circle", { r: 128, fill: "#E8EEF1" }); draw("circle", { r: 40, fill: "#fff", stroke: "#c9d5db", "stroke-width": 5 });
+  const NUTS = ORDER.map((pos, i) => { const a = (pos * 60 - 90) * Math.PI / 180, x = 84 * Math.cos(a), y = 84 * Math.sin(a);
+    const c = draw("circle", { cx: x, cy: y, r: 27, fill: "#fff", stroke: "#0E3345", "stroke-width": 5 });
+    const n = draw("text", { x, y: y + 11, "text-anchor": "middle", "font-family": "Barlow Condensed", "font-weight": 800, "font-size": 32, fill: "#0E3345" }, String(i + 1));
+    return { c, n }; });
   const pop = (el, k) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 22}px)`; };
 
   // When each screen is up, which side it sits on, and the moment in the picture it answers to
@@ -181,12 +208,16 @@
       $("bigck").style.opacity = b; $("bigck").style.transform = `scale(${0.5 + 0.5 * b})`;
     }
     if (seg.id === "torque") {
-      const d = t - ev;   // seconds since the click
-      const rise = clamp((d + 1.7) / 1.7);
-      $("nm").textContent = Math.round(110 * (1 - Math.pow(1 - rise, 2)));
-      $("nm").parentElement.style.color = d >= 0 ? "var(--pass)" : "var(--ink)";
-      $("nm").parentElement.style.transform = `scale(${d >= 0 && d < 0.25 ? 1.06 - 0.24 * d : 1})`;
-      $("nm").parentElement.style.transformOrigin = "left center";
+      const d = t - ev;   // seconds since the wrench clicked on the first nut
+      NUTS.forEach(({ c, n }, i) => {
+        const shown = ease((local - 0.9 - i * 0.22) / 0.25);          // the order draws itself in
+        const done = i === 0 && d >= 0, next = i === (d >= 0 ? 1 : 0);
+        c.setAttribute("opacity", shown); n.setAttribute("opacity", shown);
+        c.setAttribute("fill", done ? "#138A4E" : next ? "#FFCF1A" : "#fff");
+        c.setAttribute("stroke", done ? "#138A4E" : "#0E3345");
+        n.setAttribute("fill", done ? "#fff" : "#0E3345");
+        c.setAttribute("r", done && d < 0.3 ? 27 + 9 * (1 - d / 0.3) : next ? 27 + 2 * Math.sin(t * 7) : 27);
+      });
     }
     if (seg.id === "close") {
       const d = t - ev;   // seconds since the last step went in
