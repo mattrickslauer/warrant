@@ -2,7 +2,8 @@
 
 **Status: made on 22 Dec 2026.** The films are `web/public/demo/warrant-shops-{en,es}.mp4`.
 This page is the plan they were made from; `README.md` says how they were built and where
-the plan changed (the voice is generated, shot 3 became two clips, the film runs 64 seconds).
+the plan changed (the voice is generated, the film runs 64 seconds, ten shots were redone
+after review, and animated app screens now sit over the picture).
 
 One film of generated live-action scenes. No words on screen until the end card, so the same
 picture serves English and Spanish; only the voice changes. Music and quiet shop sounds sit

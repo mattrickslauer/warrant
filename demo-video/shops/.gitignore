@@ -3,4 +3,6 @@
 # stay out of git; the finished films live in web/public/demo.
 !endcard.html
 !endcard.mjs
+!overlay.html
+!overlay.mjs
 generated/

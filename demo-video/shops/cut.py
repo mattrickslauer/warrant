@@ -9,7 +9,7 @@ frames in endcard-<lang>/ (endcard.mjs). Writes generated/warrant-shops-<lang>.m
 
 The picture is the same in both languages apart from the end card. Only the voice changes.
 """
-import argparse, json, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,19 +20,31 @@ FPS = 24
 CUT = [
     ("1", 0.0, 7.0, 5.6, 0.60),    # the wheel rolls past
     ("2", 0.0, 4.0, 5.2, 0.30),    # the ticked checklist
-    ("3a", 1.2, 3.8, 2.6, 0.35),   # the pickup pulls in
-    ("3b", 0.6, 3.4, 2.8, 0.45),   # the reader goes in
-    ("4", 0.2, 7.8, 7.6, 0.35),    # the part, proven
-    ("5", 1.5, 7.3, 5.8, 0.55),    # the wrench clicks
-    ("6", 0.2, 7.8, 5.4, 0.35),    # not yet: the phone says no
+    ("3a", 0.5, 3.1, 2.6, 0.35),   # the pickup pulls in
+    ("3b", 0.2, 3.0, 2.8, 0.45),   # the reader goes in
+    ("4", 0.0, 4.8, 4.8, 0.50),    # he photographs the new part (shutter at 2.0 s of the clip)
+    ("4b", 3.8, 6.6, 2.8, 0.35),   # and carries it to the truck
+    ("5", 2.0, 7.8, 5.8, 0.55),    # the wrench clicks (at 5.2 s of the clip)
+    ("6", 0.0, 1.9, 1.9, 0.35),    # not yet: the phone says no
+    ("6b", 0.0, 3.5, 3.5, 0.35),   # so he films the brake test
     ("7", 0.0, 6.0, 6.6, 0.30),    # the office, and the coffee
-    ("8", 0.0, 5.2, 5.2, 0.30),    # keys and a calendar
-    ("9", 0.5, 6.0, 5.0, 0.20),    # the seasons
+    ("8", 0.0, 5.2, 5.2, 0.30),    # the customer, his keys, his calendar
+    ("9", 0.3, 5.8, 5.0, 0.20),    # the seasons
     ("10", 0.1, 5.9, 5.8, 0.45),   # back again
 ]
 END_CARD = 6.4
 # When each voice line starts. Line 11 begins over the last shot and lands on the end card.
 VOICE_AT = [1.2, 5.7, 11.4, 16.5, 24.1, 30.0, 35.3, 41.7, 48.3, 52.8, 55.6]
+# The app screens laid over the picture: which screen, when it slides in and out, which side
+# it sits on, and the moment in the picture it answers to (the shutter, the wrench click, the
+# last step going in, the customer's tap). Film seconds. Drawn by overlay.html.
+SCREENS = [
+    {"id": "listen", "in": 11.0, "out": 16.0, "side": "right"},
+    {"id": "proof", "in": 16.5, "out": 23.5, "side": "left", "event": 18.2},
+    {"id": "torque", "in": 24.0, "out": 29.4, "side": "left", "event": 27.0},
+    {"id": "close", "in": 29.8, "out": 34.8, "side": "right", "event": 33.0},
+    {"id": "customer", "in": 41.6, "out": 46.5, "side": "center", "event": 42.8},
+]
 MUSIC_GAIN_DB = -8.5
 TOTAL = sum(c[3] for c in CUT) + END_CARD
 
@@ -80,6 +92,24 @@ def main() -> int:
     lang, music = args.lang, Path(args.music)
     lines = tidy_voice(lang, Path(args.voice_dir))
 
+    # Photograph the app screens for this language, unless the plan and words are unchanged.
+    picture = TOTAL - END_CARD
+    plan = json.dumps({"seconds": picture, "screens": SCREENS}, indent=1)
+    plan_file = GEN / "overlay-plan.json"
+    screens = GEN / f"overlay-{lang}"
+    stamp = screens / ".made-from"
+    made_from = (plan + (HERE / "overlay.html").read_text()
+                 + str((GEN / "overlay-part.jpg").stat().st_mtime_ns))
+    if not stamp.exists() or stamp.read_text() != made_from:
+        plan_file.write_text(plan)
+        core = os.environ.get("PLAYWRIGHT_CORE", "playwright-core")
+        done = subprocess.run(["node", str(HERE / "overlay.mjs"), lang, str(plan_file), str(screens)],
+                              capture_output=True, text=True, env={**os.environ, "PLAYWRIGHT_CORE": core})
+        if done.returncode:
+            raise SystemExit("overlay.mjs failed: " + done.stderr[-400:])
+        print(" ", done.stdout.strip())
+        stamp.write_text(made_from)
+
     inputs, parts = [], []
     for shot, *_ in CUT:
         inputs += ["-i", str(GEN / f"clip-{shot}.mp4")]
@@ -88,6 +118,8 @@ def main() -> int:
     inputs += ["-i", str(music)]
     for line in lines:
         inputs += ["-i", str(line)]
+    inputs += ["-framerate", str(FPS), "-i", str(screens / "%04d.png")]
+    over = n + 2 + len(lines)
 
     video, sound = [], []
     for i, (shot, a, b, fill, level) in enumerate(CUT):
@@ -101,7 +133,10 @@ def main() -> int:
         video.append(f"[v{i}]"); sound.append(f"[a{i}]")
     parts.append(f"[{n}:v]scale=1920:1080:out_color_matrix=bt709:out_range=tv,setsar=1,"
                  f"format=yuv420p,fps={FPS},trim=0:{END_CARD},setpts=PTS-STARTPTS[vend]")
-    parts.append(f"{''.join(video)}[vend]concat=n={n + 1}:v=1:a=0,"
+    parts.append(f"{''.join(video)}concat=n={n}:v=1:a=0[pic]")
+    parts.append(f"[{over}:v]format=rgba,fps={FPS}[app];[pic][app]overlay=0:0:format=auto:eof_action=pass,"
+                 f"format=yuv420p,trim=0:{picture},setpts=PTS-STARTPTS[picapp]")
+    parts.append(f"[picapp][vend]concat=n=2:v=1:a=0,"
                  f"fade=in:d=0.4,fade=out:st={TOTAL - 0.5}:d=0.5[vout]")
     parts.append(f"{''.join(sound)}concat=n={n}:v=0:a=1,apad,atrim=0:{TOTAL}[amb]")
 
