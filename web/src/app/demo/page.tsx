@@ -1,0 +1,19 @@
+import type { Metadata } from "next";
+import copy from "./copy.json";
+import { ShopsDemo } from "./ShopsDemo";
+
+export const metadata: Metadata = {
+  title: copy.en.pg_title,
+  description: copy.en.sub,
+  alternates: { canonical: "/demo", languages: { en: "/demo", es: "/demo/es" } },
+  openGraph: {
+    title: `${copy.en.h1a} ${copy.en.h1b}`,
+    description: copy.en.sub,
+    url: "/demo",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+};
+
+export default function Demo() {
+  return <ShopsDemo lang="en" />;
+}
