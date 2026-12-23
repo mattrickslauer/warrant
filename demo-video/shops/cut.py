@@ -29,18 +29,25 @@ CUT = [
     ("6b", 0.0, 3.5, 3.5, 0.35),   # so he films the brake test
     ("7", 0.0, 6.0, 6.6, 0.30),    # the office, and the coffee
     ("8", 0.0, 5.2, 5.2, 0.30),    # the customer, his keys, his calendar
-    ("9", 0.3, 5.8, 5.0, 0.20),    # the seasons
-    ("10", 0.1, 5.9, 5.8, 0.45),   # back again
+    ("9", 0.2, 7.9, 5.0, 0.20),    # the seasons pass and the shop grows
+    ("10", 0.1, 5.9, 5.8, 0.45),   # back again, at a bigger shop
 ]
 END_CARD = 6.4
+# Three close shots were kept from before the garage was tidied. This lifts them and takes
+# the brown out so their walls sit with the clean garage in the shots around them.
+LIFT = "eq=brightness=0.05:gamma=1.10:saturation=0.90,colorbalance=rm=-0.05:bm=0.05:rh=-0.03:bh=0.04,"
+GRADE = {"4": LIFT, "4b": LIFT, "5": LIFT}
 # When each voice line starts. Line 11 begins over the last shot and lands on the end card.
-VOICE_AT = [1.2, 5.7, 11.4, 16.5, 24.1, 30.0, 35.3, 41.7, 48.3, 52.8, 55.6]
+VOICE_AT = [1.2, 5.7, 11.4, 16.5, 24.1, 30.0, 35.3, 41.7, 48.3, 52.0, 55.6]
 # The app screens laid over the picture: which screen, when it slides in and out, which side
 # it sits on, and the moment in the picture it answers to (the shutter, the wrench click, the
-# last step going in, the customer's tap). Film seconds. Drawn by overlay.html.
+# last step going in, the customer's tap). Film seconds. Drawn by overlay.html. Each working
+# screen opens on the instruction for its step, because the point is that the mechanic is
+# following the shop's procedure, not improvising.
 SCREENS = [
     {"id": "listen", "in": 11.0, "out": 16.0, "side": "right"},
-    {"id": "proof", "in": 16.5, "out": 23.5, "side": "left", "event": 18.2},
+    {"id": "proof", "in": 16.5, "out": 20.7, "side": "left", "event": 18.2},
+    {"id": "fit", "in": 20.9, "out": 23.6, "side": "left"},
     {"id": "torque", "in": 24.0, "out": 29.4, "side": "left", "event": 27.0},
     {"id": "close", "in": 29.8, "out": 34.8, "side": "right", "event": 33.0},
     {"id": "customer", "in": 41.6, "out": 46.5, "side": "center", "event": 42.8},
@@ -125,7 +132,8 @@ def main() -> int:
     for i, (shot, a, b, fill, level) in enumerate(CUT):
         speed = (b - a) / fill
         parts.append(f"[{i}:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{speed:.5f},fps={FPS},"
-                     f"scale=1920:1080,setsar=1,format=yuv420p,trim=0:{fill},setpts=PTS-STARTPTS[v{i}]")
+                     f"scale=1920:1080,setsar=1,{GRADE.get(shot, '')}format=yuv420p,trim=0:{fill},"
+                     f"setpts=PTS-STARTPTS[v{i}]")
         tempo = f"atempo={speed:.5f}," if abs(speed - 1) > 0.01 else ""
         parts.append(f"[{i}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,{tempo}aresample=48000,"
                      f"aformat=channel_layouts=stereo,apad,atrim=0:{fill},asetpts=PTS-STARTPTS,"

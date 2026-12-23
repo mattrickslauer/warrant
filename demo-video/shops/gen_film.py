@@ -3,6 +3,7 @@
 
     python3 gen_film.py refs   [--only rosa,nico] [--force]   cast and place stills
     python3 gen_film.py frames [--only 1,4]       [--force]   first frame of every shot
+    python3 gen_film.py edits  --only frame-2,frame-9-after   redraw a still by editing another
     python3 gen_film.py unbadge --only frame-3a,frame-5       take maker's emblems off stills
     python3 gen_film.py clips  [--only 1,4]       [--force]   Veo clip from each first frame
 
@@ -93,12 +94,6 @@ SHOTS = {
     "3b": (4, ["nico"],
            "Inside a pickup truck cab, seen from the passenger seat looking across at the driver's side: the steering wheel and steering column fill the upper part of the frame and stay there, the pedals are below. The driver's door is open and the mechanic in navy coveralls and a yellow beanie leans in from outside. His hand holds a small black plastic diagnostic dongle, a compact plug about the size of a matchbox with no cable, right at the diagnostic socket under the dashboard beside the steering column.",
            "The mechanic pushes the small black dongle firmly into the socket under the dashboard and takes his hand away. A tiny blue light on the dongle starts to blink slowly. He leans back out of the door. The steering wheel is in view the whole time and nothing else in the cab changes. Sound: a soft click, a quiet electronic chirp."),
-    "3a": (4, ["front", "bay"],
-           f"View from inside the garage bay looking out through the open roll-up door to the sunny street. {PICKUP.capitalize()} is turning in from the street, nose just entering the doorway, headlights on. The yellow line on the floor leads from the camera to the truck.",
-           "The red pickup drives slowly forward into the garage bay along the yellow floor line and comes to a gentle stop close to the camera. Sound: engine idling, tyres on concrete, then the engine switches off."),
-    "3b": (4, ["nico"],
-           "Low angle inside a pickup truck cab, the footwell under the steering column. A man's hand in a navy coverall sleeve holds a small plain black plastic device with a short plug, about to push it into a socket under the dashboard. A yellow beanie is just visible at the top edge of frame.",
-           "The hand pushes the small black device firmly into the socket under the dashboard and lets go. A small blue light on the device starts to pulse slowly. Sound: a soft click, then a quiet electronic chirp."),
     "4": (8, ["nico", "bay"],
           "Close over-the-shoulder shot looking down at a steel workbench in the garage. On a clean blue shop towel lie two new grey brake pads, with their plain brown cardboard box beside them. In the foreground, a mechanic's two hands in navy coverall sleeves hold a smartphone upright a hand's width above the brake pads, exactly like someone taking a photograph of them. The phone's screen faces us and shows the live camera picture of the same two brake pads on the blue towel, with one round white shutter button at the bottom of the screen and nothing else on it. The edge of a yellow beanie and a shoulder are just in frame at the top left. Sharp focus on the phone and the pads.",
           "The mechanic holds the phone steady above the brake pads, then his right thumb presses the round shutter button once. The phone screen blinks white for an instant, like a camera shutter, and then shows the still photograph of the two brake pads. He lowers the phone out of frame with his right hand, and his left hand picks up one of the brake pads from the blue towel. Hands and fingers stay natural, five fingers on each hand, the phone stays rigid. Sound: shop ambience, one camera shutter click."),
@@ -108,9 +103,9 @@ SHOTS = {
     "5": (8, ["nico", "bay", "wrench"],
           f"Medium low-angle shot at the front wheel of the red pickup, which stands with all four wheels on the garage floor. {NICO} crouches beside the wheel wearing black work gloves. He is tightening a wheel nut with the torque wrench from the 'wrench' reference, {WRENCH}. The socket is seated squarely on one wheel nut, the chrome tube sticks straight out to the side parallel to the floor, his right hand grips the black knurled handle at the far end and his left hand steadies the ratchet head. His eyes are on the wheel nut.",
           "The mechanic pulls the handle of the slim chrome torque wrench downward in one smooth, steady motion, the wrench pivoting about the wheel nut, until it gives a single sharp click and stops; he eases off straight away. He lifts the socket off, seats it on the wheel nut on the opposite side of the hub and begins a second pull. The wrench stays a rigid, straight, plain steel tool throughout: it does not bend, change shape or glow. The wheel and truck do not move. Realistic effort and physics. Sound: shop ambience, one sharp metallic torque-wrench click."),
-    "6": (8, ["nico", "bay"],
+    "6": (4, ["nico", "bay"],
           f"Medium shot in the garage bay beside the red pickup, bonnet closed. {NICO} stands by the driver's door with a rag over his shoulder, holding a smartphone in one hand at chest height and reading it, the screen turned toward him so we see only the plain black back of the phone. He has a rueful half-smile, like someone caught trying to finish early. The pickup's front wheel is in the lower left of frame.",
-          "One single continuous take with no cuts: the camera stays where it is and only tilts down a little to follow him. The mechanic reads the phone, lets out a small good-natured sigh and shakes his head with a grin. He takes one step to the front wheel of the red pickup right beside him, crouches down next to it, and holds the phone steady with its camera pointed at the wheel, as if filming the brake for a few seconds. He stays crouched, filming, until the end. The red pickup beside him is the only vehicle in the garage: no second truck ever appears. The phone screen is never visible. Light comedy timing, realistic movement. Sound: shop ambience, a soft sigh, a footstep."),
+          "Static camera, one continuous take. The mechanic reads the phone, lets out a small good-natured sigh and shakes his head with a grin, still looking at the phone. He stays where he is. The red pickup beside him is the only vehicle in the garage and does not move. The phone screen is never visible. Light comedy timing, realistic movement. Sound: shop ambience, a soft sigh."),
     "6b": (4, ["nico", "bay", "pickupfront"],
            f"Low medium shot in the garage bay, camera at wheel height. {NICO}, a rag over his shoulder, crouches beside the front wheel of the red pickup, which stands with all its wheels on and on the floor. He holds a smartphone sideways in both hands with its camera aimed at the wheel, filming the brake behind the wheel spokes; we see the plain black back of the phone, not its screen. His eyes are on the phone, concentrating. The red pickup is the only vehicle in the garage; behind him are only the cream wall and the tool board.",
            "Static camera, one continuous take. The mechanic holds the phone steady, filming the wheel, for two seconds. Then he lowers the phone a little, looks at it, and breaks into a satisfied grin with a small nod. Nothing else in the garage moves and no other vehicle appears. The phone screen is never visible. Sound: shop ambience, one soft confirmation chime."),
@@ -120,13 +115,62 @@ SHOTS = {
     "8": (6, ["rosa", "customer", "front", "bay"],
           f"At the open bay door in morning sun, medium shot. {CUSTOMER} stands in the foreground holding his car keys in his right hand and a smartphone in his left, looking down at the phone, which is turned toward him so we see only its back. Beside him {ROSA}, both of her hands round her white coffee mug, her hands holding nothing else. The red pickup is parked just behind them.",
           "The man's phone buzzes; he reads it, smiles and nods, then slips the phone into his jacket pocket, gives the keys in his hand a little toss and catch, and walks to the red pickup's driver door. The woman keeps both hands on her white mug the whole time and raises it in a friendly farewell. She never holds any keys. Gentle handheld camera. Sound: street ambience, a phone buzz, keys jingling."),
-    "9": (6, ["front"],
+    "9": (8, ["front"],
           "Locked-off wide shot from across the street of the garage front in bright late-summer light, green leaves on the tree, the roll-up door open and the bay empty. No people, no vehicles.",
-          "Time-lapse of half a year passing over the same locked-off view, in order: the tree's leaves turn orange and fall; the bare tree stands under a grey sky as snow settles on the roof and pavement; then all the snow melts away completely; only after the snow is gone do fresh green leaves return in bright spring sunshine. Clouds race overhead and shadows sweep across the building. The camera never moves and the building never changes. Sound: wind, soft rushing air."),
-    "10": (6, ["front", "bay", "pickupfront", "rosa", "nico", "dog"],
-           f"Wide shot of the garage front in bright spring sunshine. {PICKUP.capitalize()} is pulling up to the open bay door, the man in the green jacket at the wheel with the window down. {ROSA} and {NICO}, a rag tucked in his coverall pocket, stand in the doorway, and the small tan dog with the red bandana stands in front of them.",
-           "The red pickup rolls slowly the last metre to a stop at the bay door and the driver lifts one hand from the wheel in a relaxed wave through the open window. The woman stays where she is and raises her white mug in greeting, the mechanic in the yellow beanie gives one friendly wave with his empty hand, and the small tan dog trots toward the truck wagging its tail. Everyone keeps their natural proportions. Warm, happy mood. Sound: engine idling then off, a cheerful bark, birdsong."),
+          "Time-lapse of half a year passing over the same locked-off view while the small garage is renovated and grows. In order: the tree's leaves turn orange and fall; scaffolding goes up and painters and builders flicker around the building in fast motion as a second bay is built beside the first and the walls are painted; the bare tree stands under a grey winter sky; then fresh green leaves return in bright spring sunshine, the scaffolding comes away, a new sign is up and cars arrive on the clean forecourt. Clouds race overhead and shadows sweep across the building. This is one fixed camera on one town street the whole time: the camera never moves, and the dirt street, the neighbouring houses on the left, the power lines and the position and shape of the tree stay exactly the same throughout; only the leaves on the tree and the garage building itself change. It ends exactly on the finished, larger, freshly painted two-bay workshop. Sound: wind, soft rushing air, faint hammering."),
+    "10": (6, ["frame-9-after", "pickupfront", "rosa", "nico", "dog"],
+           "(drawn by the 'edits' step from frame-9-after)",
+           "The red pickup rolls slowly the last metre to a stop in front of the open bay door and the driver lifts one hand from the wheel in a relaxed wave through the open window. The woman stays where she is and raises her white mug in greeting, the mechanic in the yellow beanie gives one friendly wave with his empty hand, and the small tan dog trots toward the truck wagging its tail. Inside the second bay another mechanic keeps working under the car on the lift. Everyone keeps their natural proportions and the building does not change. Warm, happy, busy mood. Sound: engine idling then off, a cheerful bark, birdsong, faint workshop sounds."),
 }
+
+# Stills made by editing another still: name -> (stills handed over, first one is the one to
+# change, what to change). Used to tidy the garage in a first frame without redrawing the
+# shot, and to draw the shop after it has grown.
+TIDY = ("Edit the first photograph and change only the condition of the building. It is the same "
+        "small neighbourhood garage, now clean and well looked after: the concrete floor is "
+        "smooth, sealed and light grey with no cracks, stains, dust or oil, and the yellow line "
+        "on it is crisp and freshly painted; the walls are freshly painted cream with a neat "
+        "teal lower band, no stains, no peeling; the roll-up door is clean grey metal with no "
+        "rust; tools hang in tidy rows, the benches are orderly, there are no loose cables, "
+        "rags or clutter on the floor; the light is bright and clean. Keep everything else "
+        "exactly as it is: the same camera position and framing, the same people with the same "
+        "faces, clothes, poses and whatever they hold, the same pickup in the same place, the "
+        "same room layout. It stays a modest independent shop, not a dealership. No text "
+        "anywhere.")
+AFTER = ("Edit the first photograph. Keep the same camera position, the same street, the same "
+         "tree on the left in full green leaf and the same morning sunlight. The small garage "
+         "has been renovated and has grown into a proud, busy, modern independent workshop on "
+         "the same corner: the building is now about twice as wide, with two service bays side "
+         "by side, each with a new clean roll-up door, both open; the walls are freshly painted "
+         "white with a deep petrol-blue lower band and a thin yellow stripe; above the doors is "
+         "a larger new yellow sign with the same simple wrench shape and no writing, with neat "
+         "lamps over it; the forecourt is clean new paving with fresh yellow parking lines; the "
+         "left bay is empty and ready, and in the right bay a car is raised on a lift; two "
+         "ordinary customer cars are parked waiting at the right side of the forecourt; a "
+         "couple of potted plants stand by the wall. The street in front is clean. No people. "
+         "No text, letters, numbers or logos anywhere.")
+RETURN = ("The first photograph is the renovated workshop. Keep the building, street, tree, "
+          "parked cars and light exactly as they are and add only this: the red pickup from the "
+          f"'pickupfront' reference, {PICKUP}, is pulling up on the forecourt in front of the "
+          "open left bay door, seen from behind and to the side, with a man with a short beard "
+          "in a green jacket at the wheel, his window down. In the left bay doorway stand the "
+          "woman from the 'rosa' reference with her white mug and the mechanic from the 'nico' "
+          "reference in navy coveralls and a yellow beanie, both smiling toward the pickup, and "
+          "the small tan dog with the red bandana from the 'dog' reference stands in front of "
+          "them. In the right bay, a second mechanic in navy coveralls works under the car on "
+          "the lift. Photorealistic, natural proportions. No text, letters, numbers or logos "
+          "anywhere.")
+EDITS = {
+    "frame-2": (["frame-2"], TIDY + " The clipboard in the foreground and the paper form on it stay "
+                "exactly as they are, with the same ruled lines and the same column of pen ticks."),
+    "frame-3a": (["frame-3a"], TIDY),
+    "frame-6": (["frame-6"], TIDY),
+    "frame-6b": (["frame-6b"], TIDY),
+    "frame-9-after": (["frame-9"], AFTER),
+    "frame-10": (["frame-9-after", "pickupfront", "rosa", "nico", "dog"], RETURN),
+}
+# Shots whose clip is steered to end on a given still as well as start on its first frame.
+LAST_FRAME = {"9": "frame-9-after"}
 
 VEO_NEGATIVE = ("text, captions, subtitles, letters, words, numbers, logos, brand names, "
                 "watermark, readable signs, speech, dialogue, talking, music")
@@ -208,15 +252,47 @@ def unbadge(path: Path) -> None:
     raise RuntimeError(f"{path.name}: no image came back")
 
 
+def edit_image(stems: list[str], ask: str, dest: Path) -> None:
+    """Draw dest by editing the first still named, with any others handed over as references."""
+    from google.genai import types
+    parts = [types.Part.from_bytes(data=(OUT / f"{stem}.png").read_bytes(), mime_type="image/png")
+             for stem in stems]
+    if len(stems) > 1:
+        ask = "The attached images are, in order: the photograph to edit, then references named " \
+              + ", ".join(stems[1:]) + ". " + ask
+    config = types.GenerateContentConfig(
+        response_modalities=["IMAGE"],
+        image_config=types.ImageConfig(aspect_ratio="16:9", image_size="2K"))
+    for attempt in range(8):
+        try:
+            response = image_client().models.generate_content(
+                model=IMAGE_MODEL, config=config, contents=[*parts, ask])
+            break
+        except Exception as error:  # noqa: BLE001
+            if "429" not in str(error) or attempt == 7:
+                raise
+            time.sleep(20 + 15 * attempt)
+    for part in response.candidates[0].content.parts:
+        if part.inline_data and part.inline_data.data:
+            dest.write_bytes(part.inline_data.data)
+            return
+    raise RuntimeError(f"{dest.name}: no image came back")
+
+
+def as_jpg(stem: str) -> bytes:
+    jpg = OUT / f".{stem}.jpg"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(OUT / f"{stem}.png"), "-vf",
+                    "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080",
+                    "-q:v", "2", str(jpg)], check=True)
+    return jpg.read_bytes()
+
+
 def make_clip(key: str, dest: Path) -> None:
     from google import genai
     from google.genai import types
     seconds, _, _, motion = SHOTS[key]
-    frame = OUT / f"frame-{key}.png"
-    jpg = OUT / f".frame-{key}.jpg"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(frame), "-vf",
-                    "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080",
-                    "-q:v", "2", str(jpg)], check=True)
+    last = ({"last_frame": types.Image(image_bytes=as_jpg(LAST_FRAME[key]), mime_type="image/jpeg")}
+            if key in LAST_FRAME else {})
     client = genai.Client(vertexai=True, project=PROJECT, location=VEO_LOCATION)
     prompt = ("Live action, cinematic, natural motion, realistic physics. " + motion +
               " No on-screen text, no speech, no music.")
@@ -224,11 +300,11 @@ def make_clip(key: str, dest: Path) -> None:
         model=VEO_MODEL,
         source=types.GenerateVideosSource(
             prompt=prompt,
-            image=types.Image(image_bytes=jpg.read_bytes(), mime_type="image/jpeg")),
+            image=types.Image(image_bytes=as_jpg(f"frame-{key}"), mime_type="image/jpeg")),
         config=types.GenerateVideosConfig(
             number_of_videos=1, duration_seconds=seconds, aspect_ratio="16:9",
             resolution="1080p", negative_prompt=VEO_NEGATIVE, person_generation="allow_adult",
-            generate_audio=True, output_gcs_uri=BUCKET))
+            generate_audio=True, output_gcs_uri=BUCKET, **last))
     for _ in range(60):
         if operation.done:
             break
@@ -269,7 +345,7 @@ def run(jobs: list[tuple[str, Path, callable]], workers: int) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("what", choices=["refs", "frames", "unbadge", "clips"])
+    parser.add_argument("what", choices=["refs", "frames", "edits", "unbadge", "clips"])
     parser.add_argument("--only", default="")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--take", default="", help="suffix for an extra take, e.g. b")
@@ -290,6 +366,12 @@ def main() -> int:
         for stem in only:
             dest = OUT / f"{stem}.png"
             jobs.append((stem, dest, lambda d=dest: unbadge(d)))
+    elif args.what == "edits":
+        # Always named with --only, and always redrawn: an edit replaces the still it starts from.
+        for stem in only:
+            stems, ask = EDITS[stem]
+            dest = OUT / f"{stem}.png"
+            jobs.append((stem, dest, lambda s=stems, a=ask, d=dest: edit_image(s, a, d)))
     elif args.what == "frames":
         for key, (_, refs, still, _) in SHOTS.items():
             dest = OUT / f"frame-{key}.png"
